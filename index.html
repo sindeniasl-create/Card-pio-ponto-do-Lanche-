@@ -1,613 +1,519 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.5" />
-  <title>Ponto do Lanche · Cardápio Digital</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<title>Ponto do Lanche</title>
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #1a3c2a;
-      background-image: 
-        radial-gradient(ellipse at 20% 50%, rgba(34, 80, 50, 0.6) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 20%, rgba(28, 60, 40, 0.5) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 80%, rgba(20, 50, 30, 0.4) 0%, transparent 50%);
-      padding: 24px 16px;
-      min-height: 100vh;
-      position: relative;
-    }
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
-    /* Flores decorativas sutis no fundo */
-    body::before {
-      content: '🌿 🌸 🌼 🌿';
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      font-size: 1.2rem;
-      opacity: 0.10;
-      letter-spacing: 18px;
-      pointer-events: none;
-      z-index: 0;
-      color: #ffd700;
-    }
+<style>
 
-    body::after {
-      content: '🌼 🌿 🌸 🌿';
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      font-size: 1.2rem;
-      opacity: 0.10;
-      letter-spacing: 18px;
-      pointer-events: none;
-      z-index: 0;
-      color: #ffd700;
-    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: #0f2b1a;
-      border-radius: 20px;
-      padding: 32px 28px 24px;
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 215, 0, 0.2);
-      position: relative;
-      z-index: 1;
-    }
+body{
+    background:linear-gradient(180deg,#009c3b,#006b2d);
+    color:white;
+}
 
-    /* Telefones no topo */
-    .telefones-topo {
-      background: #0a1f12;
-      padding: 12px 20px;
-      border-radius: 50px;
-      text-align: center;
-      margin-bottom: 28px;
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
+/* TOPO */
 
-    .telefones-topo span {
-      color: #ffd700;
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #0f2b1a;
-      padding: 6px 16px;
-      border-radius: 30px;
-      border: 1px solid rgba(255, 215, 0, 0.3);
-    }
+header{
+    background:linear-gradient(90deg,#ffdf00,#009c3b,#002776);
+    padding:20px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+    border-bottom:4px solid #ffdf00;
+}
 
-    .telefones-topo a {
-      background: #0f2b1a;
-      color: #ffd700;
-      text-decoration: none;
-      font-weight: 500;
-      padding: 8px 18px;
-      border-radius: 30px;
-      font-size: 0.95rem;
-      transition: all 0.25s;
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      letter-spacing: 0.2px;
-    }
+header h1{
+    font-size:34px;
+    color:white;
+    text-shadow:2px 2px 5px rgba(0,0,0,0.5);
+}
 
-    .telefones-topo a:hover {
-      background: #ffd700;
-      color: #0a1f12;
-      border-color: #ffd700;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(255, 215, 0, 0.3);
-    }
+header p{
+    margin-top:5px;
+    font-size:14px;
+    color:#fff;
+}
 
-    /* Cabeçalho */
-    .header {
-      text-align: center;
-      margin-bottom: 12px;
-    }
+/* CONTAINER */
 
-    .nome-lanchonete {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 6vw, 2.8rem);
-      font-weight: 700;
-      color: #ffd700;
-      letter-spacing: 2px;
-      display: inline-block;
-      padding: 0 12px;
-      position: relative;
-      text-shadow: 0 2px 8px rgba(255, 215, 0, 0.2);
-    }
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px 10px;
+}
 
-    .nome-lanchonete::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 2px;
-      background: #ffd700;
-      margin: 8px auto 0;
-      border-radius: 1px;
-      box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
-    }
+/* CATEGORIAS */
 
-    /* Decoração floral no cabeçalho */
-    .header-decoration {
-      text-align: center;
-      color: #ffd700;
-      font-size: 0.9rem;
-      letter-spacing: 10px;
-      margin-bottom: 20px;
-      opacity: 0.5;
-    }
+.categoria{
+    margin-top:25px;
+}
 
-    /* Mensagem de boas-vindas */
-    .boas-vindas {
-      background: #0a1f12;
-      color: #ffe566;
-      text-align: center;
-      padding: 18px 16px;
-      margin: 20px 0 28px;
-      border-radius: 14px;
-      font-size: 1.1rem;
-      font-weight: 500;
-      border: 1px solid rgba(255, 215, 0, 0.25);
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      letter-spacing: 0.4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+.categoria h2{
+    background:#ffdf00;
+    color:#006b2d;
+    padding:10px 15px;
+    border-radius:12px;
+    font-size:22px;
+    margin-bottom:15px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.3);
+}
 
-    .boas-vindas .emoji {
-      font-style: normal;
-      font-size: 1.3rem;
-    }
+/* GRID */
 
-    /* Cardápio */
-    .cardapio {
-      max-width: 800px;
-      margin: 0 auto;
-    }
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
 
-    .categoria {
-      margin-bottom: 30px;
-      background: #0f2b1a;
-      border-radius: 14px;
-      padding: 20px 18px 16px;
-      border: 1px solid rgba(255, 215, 0, 0.2);
-    }
+/* CARDS */
 
-    .categoria h2 {
-      font-family: 'Playfair Display', serif;
-      display: inline-block;
-      padding: 0 0 8px 0;
-      font-size: 1.4rem;
-      color: #ffd700;
-      margin-bottom: 16px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      border-bottom: 2px solid rgba(255, 215, 0, 0.5);
-      text-shadow: 0 1px 4px rgba(255, 215, 0, 0.15);
-    }
+.card{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    color:#003366;
+    border:3px solid #ffdf00;
+    box-shadow:0 5px 12px rgba(0,0,0,0.25);
+    transition:0.3s;
+}
 
-    /* Itens */
-    .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 8px;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.12);
-      flex-wrap: wrap;
-      gap: 10px;
-      transition: 0.2s;
-      border-radius: 8px;
-      margin-bottom: 2px;
-    }
+.card:hover{
+    transform:translateY(-4px);
+}
 
-    .item:last-child {
-      border-bottom: none;
-    }
+.item-topo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
 
-    .item:hover {
-      background: #132f1d;
-    }
+.item-topo i{
+    background:#009c3b;
+    color:#ffdf00;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+}
 
-    .item-nome {
-      font-size: 1rem;
-      font-weight: 500;
-      color: #ffe566;
-      flex: 2;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      letter-spacing: 0.2px;
-    }
+.item-topo h3{
+    font-size:16px;
+}
 
-    /* Fotos reais dos produtos */
-    .foto-item {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid rgba(255, 215, 0, 0.3);
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #0a1f12;
-      overflow: hidden;
-    }
+.preco{
+    background:#002776;
+    color:#ffdf00;
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:8px;
+    font-weight:bold;
+    margin-top:8px;
+    font-size:14px;
+}
 
-    .foto-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-    }
+.sabores{
+    font-size:13px;
+    margin-top:5px;
+    line-height:1.4;
+}
 
-    .item:hover .foto-item {
-      border-color: rgba(255, 215, 0, 0.6);
-      box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
-      transform: scale(1.05);
-    }
+/* RODAPÉ */
 
-    /* Emoji para itens sem foto real */
-    .foto-emoji {
-      font-size: 1.5rem;
-      min-width: 48px;
-      text-align: center;
-      background: #0a1f12;
-      border-radius: 50%;
-      padding: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-      transition: 0.2s;
-      border: 2px solid rgba(255, 215, 0, 0.3);
-      width: 48px;
-      height: 48px;
-    }
+footer{
+    text-align:center;
+    padding:25px;
+    font-size:13px;
+    color:white;
+}
 
-    .item:hover .foto-emoji {
-      background: #132f1d;
-      border-color: rgba(255, 215, 0, 0.6);
-      box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
-    }
+.jogadores{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:30px;
+    margin-bottom:15px;
+}
 
-    .item-preco {
-      font-weight: 600;
-      color: #ffd700;
-      font-size: 1rem;
-      background: #0a1f12;
-      padding: 6px 18px;
-      border-radius: 20px;
-      border: 1px solid rgba(255, 215, 0, 0.25);
-      min-width: 80px;
-      text-align: center;
-      letter-spacing: 0.3px;
-    }
+.jogador{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    animation:chutar 0.6s ease-in-out infinite alternate;
+}
 
-    /* Sabores em linha */
-    .sabores-linha {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 12px 0 10px 50px;
-      align-items: center;
-    }
+.jogador:nth-child(2){
+    animation-delay:0.3s;
+}
 
-    .sabor {
-      background: #0a1f12;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-weight: 500;
-      color: #ffe566;
-      border: 1px solid rgba(255, 215, 0, 0.2);
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      transition: 0.2s;
-    }
+.jogador i{
+    font-size:50px;
+    color:#ffdf00;
+    text-shadow:2px 2px 4px rgba(0,0,0,0.5);
+}
 
-    .sabor:hover {
-      background: #132f1d;
-      border-color: rgba(255, 215, 0, 0.5);
-      color: #ffd700;
-    }
+.bola{
+    font-size:30px;
+    margin-top:5px;
+    animation:bola-mexe 0.6s ease-in-out infinite alternate;
+}
 
-    .subitens {
-      margin-left: 50px;
-      margin-top: 8px;
-    }
+.jogador:nth-child(2) .bola{
+    animation-delay:0.3s;
+}
 
-    .subitem {
-      display: flex;
-      justify-content: space-between;
-      padding: 10px 0 10px 14px;
-      border-left: 2px solid rgba(255, 215, 0, 0.4);
-      margin: 8px 0;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #0c2416;
-      border-radius: 0 8px 8px 0;
+@keyframes chutar{
+    0%{
+        transform:translateY(0) rotate(-3deg);
     }
+    100%{
+        transform:translateY(-6px) rotate(3deg);
+    }
+}
 
-    .subitem-nome {
-      color: #ffe566;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 500;
+@keyframes bola-mexe{
+    0%{
+        transform:translateX(-3px);
     }
+    100%{
+        transform:translateX(3px);
+    }
+}
 
-    /* WhatsApp fixo */
-    .whatsapp-fixo {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #25D366;
-      color: white;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-      z-index: 1000;
-      transition: 0.25s;
-      border: 2px solid rgba(255, 215, 0, 0.4);
-      font-size: 1.6rem;
-    }
+/* WHATSAPP */
 
-    .whatsapp-fixo:hover {
-      transform: scale(1.08);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 215, 0, 0.3);
-      background: #128C7E;
-      border-color: #ffd700;
-    }
+.whatsapp{
+    position:fixed;
+    right:15px;
+    bottom:15px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#25d366;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:30px;
+    box-shadow:0 5px 12px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
 
-    footer {
-      text-align: center;
-      margin-top: 30px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 215, 0, 0.15);
-      color: #c4a800;
-      font-size: 0.85rem;
-      font-weight: 400;
-    }
+.whatsapp:hover{
+    transform:scale(1.1);
+}
 
-    .telefones-rodape {
-      margin-top: 14px;
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .telefones-rodape a {
-      color: #ffd700;
-      text-decoration: none;
-      background: #0a1f12;
-      padding: 8px 18px;
-      border-radius: 20px;
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      font-weight: 500;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: 0.2s;
-    }
-
-    .telefones-rodape a:hover {
-      background: #ffd700;
-      color: #0a1f12;
-      border-color: #ffd700;
-      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
-    }
-
-    /* Linha decorativa */
-    .divisor {
-      text-align: center;
-      color: rgba(255, 215, 0, 0.4);
-      font-size: 0.8rem;
-      letter-spacing: 6px;
-      margin: 8px 0;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 20px 14px;
-      }
-      .telefones-topo {
-        flex-direction: column;
-        gap: 8px;
-      }
-      .sabores-linha, .subitens {
-        margin-left: 12px;
-      }
-      .item {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .item-nome {
-        width: 100%;
-      }
-      .categoria h2 {
-        font-size: 1.2rem;
-      }
-    }
-  </style>
+</style>
 </head>
+
 <body>
+
+<header>
+<h1>🏆🍔 Ponto do Lanche 🍔🏆</h1>
+<p>Clima Copa do Mundo • Retirada no Balcão</p>
+</header>
+
 <div class="container">
-  <!-- Telefones -->
-  <div class="telefones-topo">
-    <span>📞 Peça já</span>
-    <a href="tel:91983336186">📱 (91) 98333-6186</a>
-    <a href="tel:91985456074">📱 (91) 98545-6074</a>
-  </div>
 
-  <div class="header">
-    <div class="nome-lanchonete">Ponto do Lanche</div>
-    <div class="header-decoration">✦ ✦ ✦</div>
-  </div>
+<!-- CAFÉ -->
+<section class="categoria">
+<h2>☕ Café</h2>
 
-  <div class="boas-vindas">
-    <span class="emoji">🌸</span> Seja muito bem-vindo! <br> Fazemos com amor, entregamos com sabor! <span class="emoji">🌸</span>
-  </div>
+<div class="grid">
 
-  <div class="cardapio">
-    <!-- CAFÉS -->
-    <div class="categoria">
-      <h2>Cafés</h2>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">☕</span> Café preto</span><span class="item-preco">R$ 3,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🥛</span> Café com leite</span><span class="item-preco">R$ 5,00</span></div>
-    </div>
-
-    <!-- PÃES E SANDUÍCHES -->
-    <div class="categoria">
-      <h2>Pães & Sanduíches</h2>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🍞</span> Pão com margarina</span><span class="item-preco">R$ 3,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🍳</span> Pão com ovo</span><span class="item-preco">R$ 7,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🧀</span> Pão com queijo</span><span class="item-preco">R$ 10,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🥪</span> Misto (queijo + presunto)</span><span class="item-preco">R$ 12,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🥪</span> Misto com ovo</span><span class="item-preco">R$ 15,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🍞</span> Pão com queijo e ovo</span><span class="item-preco">R$ 10,00</span></div>
-    </div>
-
-    <!-- TAPIOCAS -->
-    <div class="categoria">
-      <h2>Tapiocas</h2>
-      <div class="item">
-        <span class="item-nome">
-          <span class="foto-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR42Um0k6h6z05IGhpvP1i9RQ9-nz5ypmAzUjKu3e_-HogTPx2PgKvMWIu&s=10" alt="Tapioca com margarina" /></span> 
-          Tapioca com margarina
-        </span>
-        <span class="item-preco">R$ 7,00</span>
-      </div>
-      <div class="item">
-        <span class="item-nome">
-          <span class="foto-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY_EUf0ingNp0eqAn0pn398gT5sX-3ApSxP06t-Bf_LR4hsxmHo3_KEm3I&s=10" alt="Tapioca com queijo" /></span> 
-          Tapioca com queijo
-        </span>
-        <span class="item-preco">R$ 10,00</span>
-      </div>
-      <div class="item">
-        <span class="item-nome">
-          <span class="foto-item"><img src="https://blog.mantiqueirabrasil.com.br/wp-content/uploads/2022/09/tapioca-com-ovo.jpeg" alt="Tapioca com ovo" /></span> 
-          Tapioca com ovo
-        </span>
-        <span class="item-preco">R$ 10,00</span>
-      </div>
-      <div class="item">
-        <span class="item-nome">
-          <span class="foto-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBB8sStOB4BWiF7qjKEEUrBHI9yayWgJpvmRJS6TiV661_1oglugMsVpWQ&s=10" alt="Tapioca queijo e presunto" /></span> 
-          Tapioca queijo e presunto
-        </span>
-        <span class="item-preco">R$ 12,00</span>
-      </div>
-      <div class="item">
-        <span class="item-nome">
-          <span class="foto-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjKvzK5HqZ0K0z_3q8oJICfFq4cPzqYxOCCQ&s=10" alt="Tapioca queijo, presunto e ovo" /></span> 
-          Tapioca queijo, presunto e ovo
-        </span>
-        <span class="item-preco">R$ 15,00</span>
-      </div>
-    </div>
-
-    <!-- SUCOS -->
-    <div class="categoria">
-      <h2>Sucos · R$ 5,00</h2>
-      <div class="sabores-linha">
-        <span class="sabor">Goiaba</span>
-        <span class="sabor">Maracujá</span>
-        <span class="sabor">Acerola</span>
-        <span class="sabor">Caju</span>
-        <span class="sabor">Caldo de cana</span>
-        <span class="sabor">Cupuaçu</span>
-      </div>
-    </div>
-
-    <!-- REFRIGERANTES E ÁGUAS -->
-    <div class="categoria">
-      <h2>Refrigerantes & Águas</h2>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🥫</span> Refrigerante Lata</span><span class="item-preco">R$ 8,00</span></div>
-      <div class="sabores-linha">
-        <span class="sabor">Guaraná</span>
-        <span class="sabor">Coca</span>
-        <span class="sabor">Laranja</span>
-        <span class="sabor">Uva</span>
-        <span class="sabor">Guaraná Zero</span>
-        <span class="sabor">Coca Zero</span>
-      </div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🍶</span> Refrigerante 600ml</span><span class="item-preco">R$ 10,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🍋🧊</span> H2O Limoneto</span><span class="item-preco">R$ 10,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">💧</span> Água mineral 350ml</span><span class="item-preco">R$ 4,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">💧</span> Água mineral 500ml</span><span class="item-preco">R$ 5,00</span></div>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🫧</span> Água com gás 500ml</span><span class="item-preco">R$ 8,00</span></div>
-    </div>
-
-    <!-- SALGADOS -->
-    <div class="categoria">
-      <h2>Salgados · R$ 7,00</h2>
-      <div class="subitens">
-        <div class="subitem"><span class="subitem-nome"><span class="foto-emoji">🍗</span> Coxinha de frango</span><span class="item-preco">R$ 7,00</span></div>
-        <div class="subitem"><span class="subitem-nome"><span class="foto-emoji">🥩</span> Coxinha de carne</span><span class="item-preco">R$ 7,00</span></div>
-        <div class="subitem"><span class="subitem-nome"><span class="foto-emoji">🧀</span> Coxinha presunto e queijo</span><span class="item-preco">R$ 7,00</span></div>
-        <div class="subitem"><span class="subitem-nome"><span class="foto-emoji">🥩</span> Coxinha de carne com ovo</span><span class="item-preco">R$ 7,00</span></div>
-        <div class="subitem"><span class="subitem-nome"><span class="foto-emoji">🥪</span> Lanchão presunto e queijo</span><span class="item-preco">R$ 7,00</span></div>
-        <div class="subitem"><span class="subitem-nome"><span class="foto-emoji">🍗</span> Lanchão de frango</span><span class="item-preco">R$ 7,00</span></div>
-        <div class="subitem"><span class="subitem-nome"><span class="foto-emoji">🥧</span> Empada de frango</span><span class="item-preco">R$ 7,00</span></div>
-      </div>
-    </div>
-
-    <!-- BOLO -->
-    <div class="categoria">
-      <h2>Fatia de Bolo</h2>
-      <div class="item"><span class="item-nome"><span class="foto-emoji">🍰</span> Fatia de bolo (sabor do dia)</span><span class="item-preco">R$ 5,00</span></div>
-    </div>
-  </div>
-
-  <div class="divisor">✦ ✦ ✦</div>
-
-  <footer>
-    <p>Peça pelo telefone ou WhatsApp · Retirada no balcão</p>
-    <div class="telefones-rodape">
-      <a href="tel:91983336186">📞 (91) 98333-6186</a>
-      <a href="tel:91985456074">📞 (91) 98545-6074</a>
-    </div>
-    <p style="margin-top: 14px; font-weight: 500; color: #ffd700;">Ponto do Lanche · Sabor que conquista!</p>
-  </footer>
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-mug-hot"></i>
+<h3>Café com leite</h3>
+</div>
+<p class="preco">R$ 5,00</p>
 </div>
 
-<!-- Botão WhatsApp flutuante -->
-<a href="https://wa.me/5591983336186?text=Ol%C3%A1!%20Quero%20fazer%20meu%20pedido:" class="whatsapp-fixo" target="_blank">
-  💬
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-coffee"></i>
+<h3>Café sem leite</h3>
+</div>
+<p class="preco">R$ 3,00</p>
+</div>
+
+</div>
+</section>
+
+<!-- PÃES -->
+<section class="categoria">
+<h2>🥖 Pães na Chapa</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-bread-slice"></i>
+<h3>Pão com margarina</h3>
+</div>
+<p class="preco">R$ 5,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-egg"></i>
+<h3>Pão com ovo</h3>
+</div>
+<p class="preco">R$ 10,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-cheese"></i>
+<h3>Pão com queijo</h3>
+</div>
+<p class="preco">R$ 10,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-hamburger"></i>
+<h3>Pão queijo presunto</h3>
+</div>
+<p class="preco">R$ 12,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-cheese"></i>
+<h3>Pão queijo ovo</h3>
+</div>
+<p class="preco">R$ 10,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-bacon"></i>
+<h3>Pão presunto e ovo</h3>
+</div>
+<p class="preco">R$ 10,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-sandwich"></i>
+<h3>Misto com ovo</h3>
+</div>
+<p class="preco">R$ 15,00</p>
+</div>
+
+</div>
+</section>
+
+<!-- TAPIOCAS -->
+<section class="categoria">
+<h2>🫓 Tapiocas</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-cookie"></i>
+<h3>Tapioca com margarina</h3>
+</div>
+<p class="preco">R$ 7,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-egg"></i>
+<h3>Tapioca com ovo</h3>
+</div>
+<p class="preco">R$ 10,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-cheese"></i>
+<h3>Tapioca com queijo</h3>
+</div>
+<p class="preco">R$ 10,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-hotdog"></i>
+<h3>Tapioca queijo presunto</h3>
+</div>
+<p class="preco">R$ 12,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-cheese"></i>
+<h3>Tapioca queijo ovo</h3>
+</div>
+<p class="preco">R$ 10,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-hamburger"></i>
+<h3>Tapioca queijo presunto e ovo</h3>
+</div>
+<p class="preco">R$ 15,00</p>
+</div>
+
+</div>
+</section>
+
+<!-- BEBIDAS -->
+<section class="categoria">
+<h2>🥤 Bebidas</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-tint"></i>
+<h3>Água Mineral 500ml</h3>
+</div>
+<p class="preco">R$ 5,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-tint"></i>
+<h3>Água Mineral 350ml</h3>
+</div>
+<p class="preco">R$ 4,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-wine-bottle"></i>
+<h3>Refrigerante Lata</h3>
+</div>
+
+<p class="sabores">
+Fanta • Coca-Cola • Guaraná
+</p>
+
+<p class="preco">R$ 8,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-lemon"></i>
+<h3>H2O Limoneto</h3>
+</div>
+<p class="preco">R$ 10,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-bottle-water"></i>
+<h3>Refrigerante 600ml</h3>
+</div>
+<p class="preco">R$ 10,00</p>
+</div>
+
+</div>
+</section>
+
+<!-- SUCOS -->
+<section class="categoria">
+<h2>🍹 Sucos</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-glass-whiskey"></i>
+<h3>Sucos de frutas</h3>
+</div>
+
+<p class="sabores">
+Goiaba • Maracujá • Acerola • Caju • Cupuaçu
+</p>
+
+<p class="preco">R$ 5,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-seedling"></i>
+<h3>Caldo de cana</h3>
+</div>
+<p class="preco">R$ 5,00</p>
+</div>
+
+</div>
+</section>
+
+<!-- OUTROS -->
+<section class="categoria">
+<h2>🍰 Outros</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-utensils"></i>
+<h3>Cup Noodles</h3>
+</div>
+<p class="preco">R$ 13,00</p>
+</div>
+
+<div class="card">
+<div class="item-topo">
+<i class="fas fa-birthday-cake"></i>
+<h3>Fatia de bolo</h3>
+</div>
+<p class="preco">R$ 5,00</p>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<footer>
+
+<div class="jogadores">
+<div class="jogador">
+<i class="fas fa-child"></i>
+<span class="bola">⚽</span>
+</div>
+
+<div class="jogador">
+<i class="fas fa-child"></i>
+<span class="bola">⚽</span>
+</div>
+</div>
+
+🇧🇷 © Ponto do Lanche • Especial Copa do Mundo 🇧🇷
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/5591983336186?text=Quero%20fazer%20o%20meu%20pedido"
+target="_blank">
+
+<i class="fab fa-whatsapp"></i>
+
 </a>
+
 </body>
 </html>
